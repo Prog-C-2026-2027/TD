@@ -45,11 +45,14 @@ void my_printf(char *fmt, int i)
     case 'd':
         e = log10(i);
         d = pow(10, e);
-        digit = i / d;
-        //printf("e=%d\n", e);
-        //printf("d=%d\n", d);
-        //printf("digit=%d\n", digit);
-        putchar(digit+'0');
+        do {
+            digit = i / d;
+            putchar(digit + '0');
+            i=i%d;
+            d=d/10;
+        }
+        while(i);
+        putchar('\n');
         break;
     default:
         break;
@@ -67,6 +70,6 @@ int main(void)
     printf("s1 table size  = %lu bytes.\n", sizeof(s1) / sizeof(char));
     printf("s1 string size = %lu bytes.\n", my_strlen(s1));
     my_puts("Hello World.");
-    int i = 456863;
+    int i = 1234567;
     my_printf("Albert = %d", i);
 }
