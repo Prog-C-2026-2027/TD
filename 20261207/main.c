@@ -11,6 +11,8 @@
 #define TARGET_ROW 14
 #define TARGET_COL 16
 
+#define _DEFAULT_SOURCE
+
 bool find_ball_in_grid(bool g[GRID_HEIGHT][GRID_WIDTH], int *row, int *col)
 {
     for (*row = 0; *row < GRID_HEIGHT; (*row)++)
@@ -74,7 +76,6 @@ void update_grid(bool g[GRID_HEIGHT][GRID_WIDTH])
 
 int main(void)
 {
-
     bool grid[GRID_HEIGHT][GRID_WIDTH] = {0};
     grid[ROW_START][COL_START] = true;
     size_t loop_count = 0;
@@ -99,6 +100,7 @@ int main(void)
 
         update_grid(grid);
         usleep(100000);
+
     }
     return 0;
 }
